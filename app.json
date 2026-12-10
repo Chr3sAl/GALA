@@ -1,15 +1,25 @@
 {
   "expo": {
-    "name": "GALA Marketplace",
-    "slug": "gala-marketplace",
+    "name": "GALA Super App",
+    "slug": "gala-super-app",
     "scheme": "gala",
-    "version": "0.1.0",
+    "version": "0.3.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "plugins": ["expo-router"],
-    "experiments": { "typedRoutes": true },
-    "ios": { "supportsTablet": true, "bundleIdentifier": "com.chr3sal.gala" },
-    "android": { "package": "com.chr3sal.gala", "edgeToEdgeEnabled": true }
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.chr3sal.gala"
+    },
+    "android": {
+      "package": "com.chr3sal.gala",
+      "edgeToEdgeEnabled": true
+    }
   }
 }
