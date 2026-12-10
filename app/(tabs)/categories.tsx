@@ -1,12 +1,19 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { CATEGORIES } from "@/data/products";
 import { COLORS, RADIUS, SPACING } from "@/constants/theme";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function CategoriesScreen() {
+  const { t, language } = useLanguage();
   return <ScrollView style={styles.page} contentContainerStyle={styles.content}>
-    <Text style={styles.kicker}>DISCOVER</Text><Text style={styles.title}>Categories</Text>
-    <Text style={styles.subtitle}>Browse what people are buying and selling.</Text>
-    <View style={styles.grid}>{CATEGORIES.map((item) => <View key={item.id} style={styles.card}><Text style={styles.emoji}>{item.emoji}</Text><Text style={styles.label}>{item.label}</Text><Text style={styles.arrow}>Explore →</Text></View>)}</View>
+    <Text style={styles.kicker}>{t("discover")}</Text>
+    <Text style={styles.title}>{t("categoriesTitle")}</Text>
+    <Text style={styles.subtitle}>{t("categoriesSubtitle")}</Text>
+    <View style={styles.grid}>{CATEGORIES.map((item) => <View key={item.id} style={styles.card}>
+      <Text style={styles.emoji}>{item.emoji}</Text>
+      <Text style={styles.label}>{item.labels[language]}</Text>
+      <Text style={styles.arrow}>{language === "ru" ? "Открыть →" : language === "tr" ? "Keşfet →" : language === "tk" ? "Aç →" : "Explore →"}</Text>
+    </View>)}</View>
   </ScrollView>;
 }
 const styles = StyleSheet.create({
