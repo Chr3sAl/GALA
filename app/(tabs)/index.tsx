@@ -1,77 +1,73 @@
 import { useMemo, useState } from "react";
+import { Link } from "expo-router";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { ProductCard } from "@/components/ProductCard";
-import { CATEGORIES, PRODUCTS } from "@/data/products";
+import { PRODUCTS } from "@/data/products";
 import { COLORS, RADIUS, SPACING } from "@/constants/theme";
 import { useLanguage } from "@/context/LanguageContext";
 
+const services = [
+  { href: "/travel" as const, icon: "airplane-outline" as const, key: "travelTitle" as const, color: "#EAF0FF" },
+  { href: "/taxi" as const, icon: "car-outline" as const, key: "taxiTitle" as const, color: "#FFF3DF" },
+  { href: "/explore" as const, icon: "storefront-outline" as const, key: "marketplace" as const, color: "#E8F6EF" },
+  { href: "/explore" as const, icon: "pricetag-outline" as const, key: "classifieds" as const, color: "#F4EAFE" },
+  { href: "/explore" as const, icon: "business-outline" as const, key: "businessDirectory" as const, color: "#E8F3F7" },
+  { href: "/explore" as const, icon: "construct-outline" as const, key: "localServices" as const, color: "#FCECEF" }
+];
+
 export default function HomeScreen() {
   const [search, setSearch] = useState("");
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const filtered = useMemo(() => PRODUCTS.filter((p) => p.title.toLowerCase().includes(search.toLowerCase())), [search]);
 
-  return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <View style={styles.topline}>
-        <View><Text style={styles.eyebrow}>{t("eyebrow")}</Text><Text style={styles.logo}>GALA<Text style={styles.dot}>.</Text></Text></View>
-        <View style={styles.location}><Ionicons name="location-outline" size={15} color={COLORS.primary} /><Text style={styles.locationText}>Ashgabat</Text></View>
-      </View>
-      <Text style={styles.heading}>{t("headline")}</Text>
-      <Text style={styles.subheading}>{t("subtitle")}</Text>
-      <View style={styles.search}>
-        <Ionicons name="search" size={19} color={COLORS.muted} />
-        <TextInput value={search} onChangeText={setSearch} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={styles.searchInput} />
-      </View>
-      <View style={styles.banner}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.bannerTag}>{t("bannerTag")}</Text>
-          <Text style={styles.bannerTitle}>{t("bannerTitle")}</Text>
-          <Text style={styles.bannerText}>{t("bannerText")}</Text>
-        </View>
-        <Text style={styles.bannerArt}>🛍️</Text>
-      </View>
-      <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("explore")}</Text><Text style={styles.seeAll}>{t("seeAll")}</Text></View>
-      <View style={styles.categoryGrid}>
-        {CATEGORIES.slice(0, 4).map((item) => <View key={item.id} style={styles.category}><Text style={styles.categoryEmoji}>{item.emoji}</Text><Text style={styles.categoryText}>{item.labels[language]}</Text></View>)}
-      </View>
-      <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("popular")}</Text><Text style={styles.seeAll}>{t("viewAll")}</Text></View>
-      <View style={styles.products}>
-        {filtered.map((product) => <View key={product.id} style={styles.product}><ProductCard product={product} /></View>)}
-      </View>
-      {filtered.length === 0 ? <Text style={styles.empty}>{t("noResults")}</Text> : null}
-      <Text style={styles.footer}>{t("footer")}</Text>
-    </ScrollView>
-  );
+  return <ScrollView style={styles.page} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <View style={styles.topline}>
+      <View><Text style={styles.eyebrow}>YOUR EVERYDAY SUPER APP</Text><Text style={styles.logo}>GALA<Text style={styles.dot}>.</Text></Text></View>
+      <View style={styles.location}><Ionicons name="location-outline" size={15} color={COLORS.primary}/><Text style={styles.locationText}>Ashgabat</Text></View>
+    </View>
+    <Text style={styles.heading}>One app. More of life.</Text>
+    <Text style={styles.subheading}>Travel, ride, shop and discover services across Turkmenistan.</Text>
+    <View style={styles.search}><Ionicons name="search" size={19} color={COLORS.muted}/><TextInput value={search} onChangeText={setSearch} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={styles.searchInput}/></View>
+    <View style={styles.banner}>
+      <View style={{flex:1}}><Text style={styles.bannerTag}>WELCOME TO GALA</Text><Text style={styles.bannerTitle}>Your city. Your world.</Text><Text style={styles.bannerText}>Everything you need, connected in one place.</Text></View>
+      <Text style={styles.bannerArt}>🌐</Text>
+    </View>
+    <View style={styles.sectionHead}><Text style={styles.sectionTitle}>Explore GALA</Text><Text style={styles.seeAll}>6 services</Text></View>
+    <View style={styles.serviceGrid}>
+      {services.map((item) => <Link key={item.key} href={item.href} asChild><View style={styles.serviceCard}>
+        <View style={[styles.serviceIcon,{backgroundColor:item.color}]}><Ionicons name={item.icon} size={24} color={COLORS.primary}/></View>
+        <Text style={styles.serviceName}>{t(item.key)}</Text>
+      </View></Link>)}
+    </View>
+    <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("popular")}</Text><Text style={styles.seeAll}>DEMO</Text></View>
+    <View style={styles.products}>{filtered.map((product)=><View key={product.id} style={styles.product}><ProductCard product={product}/></View>)}</View>
+    {filtered.length===0 ? <Text style={styles.empty}>{t("noResults")}</Text> : null}
+    <Text style={styles.footer}>GALA preview · Sample catalogue only · Turkmenistan</Text>
+  </ScrollView>;
 }
-
-const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: COLORS.background },
-  content: { padding: SPACING.lg, paddingTop: 22, paddingBottom: 30 },
-  topline: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  eyebrow: { color: COLORS.muted, fontSize: 9, fontWeight: "800", letterSpacing: 2 },
-  logo: { color: COLORS.text, fontSize: 27, fontWeight: "900", letterSpacing: 1 },
-  dot: { color: COLORS.primary },
-  location: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: COLORS.primarySoft, paddingHorizontal: 11, paddingVertical: 8, borderRadius: RADIUS.pill },
-  locationText: { color: COLORS.primary, fontWeight: "700", fontSize: 12 },
-  heading: { color: COLORS.text, fontSize: 31, lineHeight: 38, fontWeight: "900", marginTop: 26 },
-  subheading: { color: COLORS.muted, fontSize: 13, marginTop: 7, marginBottom: 17 },
-  search: { flexDirection: "row", alignItems: "center", backgroundColor: COLORS.surface, borderColor: COLORS.border, borderWidth: 1, borderRadius: RADIUS.md, paddingHorizontal: 14, height: 50, gap: 10 },
-  searchInput: { flex: 1, color: COLORS.text, fontSize: 13 },
-  banner: { marginTop: 20, backgroundColor: "#172D55", borderRadius: RADIUS.lg, padding: 19, flexDirection: "row", alignItems: "center", overflow: "hidden" },
-  bannerTag: { color: "#B8CBF7", fontSize: 9, fontWeight: "800", letterSpacing: 1.5 },
-  bannerTitle: { color: "#fff", fontSize: 23, lineHeight: 27, fontWeight: "900", marginTop: 8 },
-  bannerText: { color: "#D0D9EA", fontSize: 10, marginTop: 8 },
-  bannerArt: { fontSize: 64, marginLeft: 4 },
-  sectionHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 25, marginBottom: 13 },
-  sectionTitle: { color: COLORS.text, fontSize: 17, fontWeight: "800" },
-  seeAll: { color: COLORS.primary, fontSize: 11, fontWeight: "700" },
-  categoryGrid: { flexDirection: "row", flexWrap: "wrap", gap: 9 },
-  category: { width: "23%", flexGrow: 1, alignItems: "center", backgroundColor: COLORS.surface, borderRadius: RADIUS.md, paddingVertical: 14, borderWidth: 1, borderColor: COLORS.border },
-  categoryEmoji: { fontSize: 25, marginBottom: 7 },
-  categoryText: { color: COLORS.text, fontSize: 10, fontWeight: "700", textAlign: "center" },
-  products: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
-  product: { width: "48%", flexGrow: 1, minWidth: 145 },
-  empty: { color: COLORS.muted, textAlign: "center", padding: 25 },
-  footer: { color: COLORS.muted, textAlign: "center", fontSize: 10, marginTop: 28 }
+const styles=StyleSheet.create({
+  page:{flex:1,backgroundColor:COLORS.background},content:{padding:SPACING.lg,paddingTop:22,paddingBottom:32},
+  topline:{flexDirection:"row",justifyContent:"space-between",alignItems:"center"},
+  eyebrow:{color:COLORS.muted,fontSize:9,fontWeight:"800",letterSpacing:1.5},
+  logo:{color:COLORS.text,fontSize:28,fontWeight:"900",letterSpacing:1},dot:{color:COLORS.primary},
+  location:{flexDirection:"row",alignItems:"center",gap:4,backgroundColor:COLORS.primarySoft,paddingHorizontal:11,paddingVertical:8,borderRadius:RADIUS.pill},
+  locationText:{color:COLORS.primary,fontWeight:"700",fontSize:12},
+  heading:{color:COLORS.text,fontSize:29,lineHeight:36,fontWeight:"900",marginTop:25},
+  subheading:{color:COLORS.muted,fontSize:13,lineHeight:19,marginTop:6,marginBottom:17},
+  search:{flexDirection:"row",alignItems:"center",backgroundColor:COLORS.surface,borderColor:COLORS.border,borderWidth:1,borderRadius:RADIUS.md,paddingHorizontal:14,height:50,gap:10},
+  searchInput:{flex:1,color:COLORS.text,fontSize:13},
+  banner:{marginTop:18,backgroundColor:"#172D55",borderRadius:RADIUS.lg,padding:19,flexDirection:"row",alignItems:"center",overflow:"hidden"},
+  bannerTag:{color:"#B8CBF7",fontSize:9,fontWeight:"800",letterSpacing:1.5},
+  bannerTitle:{color:"#fff",fontSize:23,lineHeight:27,fontWeight:"900",marginTop:8},
+  bannerText:{color:"#D0D9EA",fontSize:10,marginTop:8},bannerArt:{fontSize:54,marginLeft:4},
+  sectionHead:{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginTop:24,marginBottom:13},
+  sectionTitle:{color:COLORS.text,fontSize:17,fontWeight:"800"},seeAll:{color:COLORS.primary,fontSize:10,fontWeight:"800"},
+  serviceGrid:{flexDirection:"row",flexWrap:"wrap",gap:10},
+  serviceCard:{width:"31%",flexGrow:1,minHeight:106,alignItems:"center",justifyContent:"center",gap:8,backgroundColor:COLORS.surface,borderRadius:RADIUS.md,borderWidth:1,borderColor:COLORS.border,padding:10},
+  serviceIcon:{width:46,height:46,borderRadius:15,alignItems:"center",justifyContent:"center"},
+  serviceName:{color:COLORS.text,fontSize:10,fontWeight:"800",textAlign:"center"},
+  products:{flexDirection:"row",flexWrap:"wrap",gap:12},product:{width:"48%",flexGrow:1,minWidth:145},
+  empty:{color:COLORS.muted,textAlign:"center",padding:25},
+  footer:{color:COLORS.muted,textAlign:"center",fontSize:10,marginTop:28}
 });
