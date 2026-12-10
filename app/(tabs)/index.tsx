@@ -4,41 +4,43 @@ import { Ionicons } from "@expo/vector-icons";
 import { ProductCard } from "@/components/ProductCard";
 import { CATEGORIES, PRODUCTS } from "@/data/products";
 import { COLORS, RADIUS, SPACING } from "@/constants/theme";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function HomeScreen() {
   const [search, setSearch] = useState("");
+  const { t, language } = useLanguage();
   const filtered = useMemo(() => PRODUCTS.filter((p) => p.title.toLowerCase().includes(search.toLowerCase())), [search]);
 
   return (
     <ScrollView style={styles.page} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.topline}>
-        <View><Text style={styles.eyebrow}>YOUR MARKETPLACE</Text><Text style={styles.logo}>GALA<Text style={styles.dot}>.</Text></Text></View>
+        <View><Text style={styles.eyebrow}>{t("eyebrow")}</Text><Text style={styles.logo}>GALA<Text style={styles.dot}>.</Text></Text></View>
         <View style={styles.location}><Ionicons name="location-outline" size={15} color={COLORS.primary} /><Text style={styles.locationText}>Ashgabat</Text></View>
       </View>
-      <Text style={styles.heading}>Find something{ "\n" }you’ll love.</Text>
-      <Text style={styles.subheading}>Discover products, services and great local finds.</Text>
+      <Text style={styles.heading}>{t("headline")}</Text>
+      <Text style={styles.subheading}>{t("subtitle")}</Text>
       <View style={styles.search}>
         <Ionicons name="search" size={19} color={COLORS.muted} />
-        <TextInput value={search} onChangeText={setSearch} placeholder="What are you looking for?" placeholderTextColor={COLORS.muted} style={styles.searchInput} />
+        <TextInput value={search} onChangeText={setSearch} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={styles.searchInput} />
       </View>
       <View style={styles.banner}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.bannerTag}>GALA MARKETPLACE</Text>
-          <Text style={styles.bannerTitle}>Your city.{ "\n" }Your discoveries.</Text>
-          <Text style={styles.bannerText}>A new way to buy and sell locally.</Text>
+          <Text style={styles.bannerTag}>{t("bannerTag")}</Text>
+          <Text style={styles.bannerTitle}>{t("bannerTitle")}</Text>
+          <Text style={styles.bannerText}>{t("bannerText")}</Text>
         </View>
         <Text style={styles.bannerArt}>🛍️</Text>
       </View>
-      <View style={styles.sectionHead}><Text style={styles.sectionTitle}>Explore categories</Text><Text style={styles.seeAll}>See all</Text></View>
+      <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("explore")}</Text><Text style={styles.seeAll}>{t("seeAll")}</Text></View>
       <View style={styles.categoryGrid}>
-        {CATEGORIES.slice(0, 4).map((item) => <View key={item.id} style={styles.category}><Text style={styles.categoryEmoji}>{item.emoji}</Text><Text style={styles.categoryText}>{item.label}</Text></View>)}
+        {CATEGORIES.slice(0, 4).map((item) => <View key={item.id} style={styles.category}><Text style={styles.categoryEmoji}>{item.emoji}</Text><Text style={styles.categoryText}>{item.labels[language]}</Text></View>)}
       </View>
-      <View style={styles.sectionHead}><Text style={styles.sectionTitle}>Popular near you</Text><Text style={styles.seeAll}>View all</Text></View>
+      <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("popular")}</Text><Text style={styles.seeAll}>{t("viewAll")}</Text></View>
       <View style={styles.products}>
         {filtered.map((product) => <View key={product.id} style={styles.product}><ProductCard product={product} /></View>)}
       </View>
-      {filtered.length === 0 ? <Text style={styles.empty}>No demo products match that search.</Text> : null}
-      <Text style={styles.footer}>GALA · Made for local discovery</Text>
+      {filtered.length === 0 ? <Text style={styles.empty}>{t("noResults")}</Text> : null}
+      <Text style={styles.footer}>{t("footer")}</Text>
     </ScrollView>
   );
 }
@@ -52,7 +54,7 @@ const styles = StyleSheet.create({
   dot: { color: COLORS.primary },
   location: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: COLORS.primarySoft, paddingHorizontal: 11, paddingVertical: 8, borderRadius: RADIUS.pill },
   locationText: { color: COLORS.primary, fontWeight: "700", fontSize: 12 },
-  heading: { color: COLORS.text, fontSize: 31, lineHeight: 36, fontWeight: "900", marginTop: 26 },
+  heading: { color: COLORS.text, fontSize: 31, lineHeight: 38, fontWeight: "900", marginTop: 26 },
   subheading: { color: COLORS.muted, fontSize: 13, marginTop: 7, marginBottom: 17 },
   search: { flexDirection: "row", alignItems: "center", backgroundColor: COLORS.surface, borderColor: COLORS.border, borderWidth: 1, borderRadius: RADIUS.md, paddingHorizontal: 14, height: 50, gap: 10 },
   searchInput: { flex: 1, color: COLORS.text, fontSize: 13 },
