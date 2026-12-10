@@ -13,7 +13,8 @@ const services = [
   { href: "/explore" as const, icon: "storefront-outline" as const, key: "marketplace" as const, color: "#E8F6EF" },
   { href: "/explore" as const, icon: "pricetag-outline" as const, key: "classifieds" as const, color: "#F4EAFE" },
   { href: "/explore" as const, icon: "business-outline" as const, key: "businessDirectory" as const, color: "#E8F3F7" },
-  { href: "/explore" as const, icon: "construct-outline" as const, key: "localServices" as const, color: "#FCECEF" }
+  { href: "/explore" as const, icon: "construct-outline" as const, key: "localServices" as const, color: "#FCECEF" },
+  { href: "/explore" as const, icon: "megaphone-outline" as const, key: "advertising" as const, color: "#FFF0E5" }
 ];
 
 export default function HomeScreen() {
