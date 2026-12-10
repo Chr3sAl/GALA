@@ -23,24 +23,24 @@ export default function HomeScreen() {
 
   return <ScrollView style={styles.page} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
     <View style={styles.topline}>
-      <View><Text style={styles.eyebrow}>YOUR EVERYDAY SUPER APP</Text><Text style={styles.logo}>GALA<Text style={styles.dot}>.</Text></Text></View>
+      <View><Text style={styles.eyebrow}>{t("homeEyebrow")}</Text><Text style={styles.logo}>GALA<Text style={styles.dot}>.</Text></Text></View>
       <View style={styles.location}><Ionicons name="location-outline" size={15} color={COLORS.primary}/><Text style={styles.locationText}>Ashgabat</Text></View>
     </View>
-    <Text style={styles.heading}>One app. More of life.</Text>
-    <Text style={styles.subheading}>Travel, ride, shop and discover services across Turkmenistan.</Text>
+    <Text style={styles.heading}>{t("homeHeadline")}</Text>
+    <Text style={styles.subheading}>{t("homeSubtitle")}</Text>
     <View style={styles.search}><Ionicons name="search" size={19} color={COLORS.muted}/><TextInput value={search} onChangeText={setSearch} placeholder={t("search")} placeholderTextColor={COLORS.muted} style={styles.searchInput}/></View>
     <View style={styles.banner}>
-      <View style={{flex:1}}><Text style={styles.bannerTag}>WELCOME TO GALA</Text><Text style={styles.bannerTitle}>Your city. Your world.</Text><Text style={styles.bannerText}>Everything you need, connected in one place.</Text></View>
+      <View style={{flex:1}}><Text style={styles.bannerTag}>{t("welcomeTag")}</Text><Text style={styles.bannerTitle}>{t("homeBannerTitle")}</Text><Text style={styles.bannerText}>{t("homeBannerText")}</Text></View>
       <Text style={styles.bannerArt}>🌐</Text>
     </View>
-    <View style={styles.sectionHead}><Text style={styles.sectionTitle}>Explore GALA</Text><Text style={styles.seeAll}>6 services</Text></View>
+    <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("exploreServices")}</Text><Text style={styles.seeAll}>{t("servicesCount")}</Text></View>
     <View style={styles.serviceGrid}>
       {services.map((item) => <Link key={item.key} href={item.href} asChild><Pressable style={styles.serviceCard}>
         <View style={[styles.serviceIcon,{backgroundColor:item.color}]}><Ionicons name={item.icon} size={24} color={COLORS.primary}/></View>
         <Text style={styles.serviceName}>{t(item.key)}</Text>
       </Pressable></Link>)}
     </View>
-    <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("popular")}</Text><Text style={styles.seeAll}>DEMO</Text></View>
+    <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("popular")}</Text><Text style={styles.seeAll}>{t("demoLabel")}</Text></View>
     <View style={styles.products}>{filtered.map((product)=><View key={product.id} style={styles.product}><ProductCard product={product}/></View>)}</View>
     {filtered.length===0 ? <Text style={styles.empty}>{t("noResults")}</Text> : null}
     <Text style={styles.footer}>GALA preview · Sample catalogue only · Turkmenistan</Text>
