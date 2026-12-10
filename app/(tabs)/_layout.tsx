@@ -20,9 +20,9 @@ export default function TabLayout() {
     tabBarIcon: ({ color, size }) => <Ionicons name={icons[route.name] ?? "ellipse-outline"} size={size} color={color} />
   })}>
     <Tabs.Screen name="index" options={{ title: t("home") }} />
-    <Tabs.Screen name="travel" options={{ title: t("travelTitle") }} />
-    <Tabs.Screen name="taxi" options={{ title: t("taxiTitle") }} />
-    <Tabs.Screen name="explore" options={{ title: t("exploreTitle") }} />
+    <Tabs.Screen name="travel" options={{ title: t("travelTab") }} />
+    <Tabs.Screen name="taxi" options={{ title: t("taxiTab") }} />
+    <Tabs.Screen name="explore" options={{ title: t("exploreTab") }} />
     <Tabs.Screen name="profile" options={{ title: t("profile") }} />
     <Tabs.Screen name="categories" options={{ href: null }} />
     <Tabs.Screen name="favorites" options={{ href: null }} />
