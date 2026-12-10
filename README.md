@@ -1,8 +1,8 @@
-# GALA Marketplace
+# GALA — Super App for Turkmenistan
 
-A mobile-first marketplace foundation for Turkmenistan, built with Expo, React Native and TypeScript.
+A mobile-first, multilingual super-app for Turkmenistan. GALA brings travel, taxi, marketplace, classifieds, business services and payments into one platform.
 
-## Current foundation
+## Current preview foundation
 - Expo Router navigation
 - Home, categories, saved items, inbox and profile tabs
 - Turkmenistan-focused sample catalogue with prices in TMT
@@ -22,6 +22,15 @@ npx expo start
 ```
 
 Scan the QR code with Expo Go, or press `a` to open an Android emulator.
+
+## Architecture and implementation plan
+
+The approved target architecture and phased delivery roadmap are documented here:
+
+- [Technical architecture](docs/architecture/GALA-TECHNICAL-ARCHITECTURE.md)
+- [Implementation plan](docs/planning/IMPLEMENTATION-PLAN.md)
+
+The repository currently contains an Expo mobile preview. Backend services and external provider integrations are planned work, not live functionality.
 
 ## Project structure
 ```
