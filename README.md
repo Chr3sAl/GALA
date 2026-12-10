@@ -1,45 +1,47 @@
 # GALA — Super App for Turkmenistan
 
-A mobile-first, multilingual super-app for Turkmenistan. GALA brings travel, taxi, marketplace, classifieds, business services and payments into one platform.
+GALA is a mobile-first, four-language super-app concept for Turkmenistan. One app brings together travel, taxi, marketplace, classifieds, local businesses and services.
 
-## Current preview foundation
-- Expo Router navigation
-- Home, categories, saved items, inbox and profile tabs
-- Turkmenistan-focused sample catalogue with prices in TMT
-- Reusable product cards and shared design tokens
-- Strict TypeScript configuration
+## Current mobile preview
 
-## Requirements
-- Node.js LTS
-- npm
-- Expo Go on an Android phone, or Android Studio with an Android emulator
-- For local iOS Simulator builds, a Mac with Xcode is required. EAS Build can produce iOS builds in the cloud.
+The Expo app currently includes:
+- A redesigned GALA home screen with service shortcuts.
+- Travel hub: flights, trains and hotels (clearly marked demo).
+- Taxi hub: passenger ride and independent driver entry points (demo).
+- Explore hub: marketplace, classifieds, business directory, local services and advertising.
+- Existing sample product catalogue.
+- Turkmen, Russian, English and Turkish interface language selection.
+
+**This is a UI preview, not a live service.** No real flight/train/hotel inventory, taxi dispatch, customer accounts, product checkout, messaging or payment provider is connected. Demo content must not be used to make real bookings or payments.
+
+## Product decisions
+
+- Launch market: Turkmenistan first.
+- Languages: Turkmen (tk), Russian (ru), English (en), Turkish (tr).
+- Travel: domestic and international flights, trains and hotels.
+- Taxi: passenger booking and independent driver onboarding.
+- Advertising: classifieds and paid business promotions.
+- Payments: direct local-provider payments plus a future GALA wallet direction. Wallet activation is gated by legal/regulatory and licensed-provider approval.
+- Delivery: seller-managed fulfillment at launch.
+
+## Architecture and roadmap
+
+- [Technical architecture](docs/architecture/GALA-TECHNICAL-ARCHITECTURE.md)
+- [Implementation plan](docs/planning/IMPLEMENTATION-PLAN.md)
+
+The target backend is a NestJS modular monolith with PostgreSQL/Prisma, Redis/BullMQ and provider adapters. The mobile client uses Expo/React Native. Admin and partner portals are planned Next.js apps. Keep the existing Expo app at the repository root until a dedicated, verified workspace migration.
 
 ## Run locally
+
+Requirements: Node.js LTS, npm, and Expo Go.
+
 ```bash
 npm install
 npx expo start
 ```
 
-Scan the QR code with Expo Go, or press `a` to open an Android emulator.
+On Windows PowerShell, use `npm.cmd install` and `npx.cmd expo start` if PowerShell blocks the npm scripts. Scan the QR code using Expo Go on your phone; both devices should be on a reachable network.
 
-## Architecture and implementation plan
+## Safety and production gates
 
-The approved target architecture and phased delivery roadmap are documented here:
-
-- [Technical architecture](docs/architecture/GALA-TECHNICAL-ARCHITECTURE.md)
-- [Implementation plan](docs/planning/IMPLEMENTATION-PLAN.md)
-
-The repository currently contains an Expo mobile preview. Backend services and external provider integrations are planned work, not live functionality.
-
-## Project structure
-```
-app/              Expo Router screens
-components/       Reusable UI
-constants/        Theme tokens
-data/             Temporary demo data
-types/            Shared TypeScript types
-```
-
-## Important
-The current catalogue is demo content only. No real products, accounts, payments, messaging service or backend are connected yet. Do not collect real customer data or accept payments until the API, security, legal requirements and local payment-provider integrations have been implemented and tested.
+Before launch, GALA needs approved local payment providers, supplier agreements/APIs for travel, taxi operations and driver verification, legal/privacy review, security testing, support/moderation operations and production monitoring. Never commit API keys, real identity documents or payment credentials.
