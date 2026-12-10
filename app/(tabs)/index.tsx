@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "expo-router";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { ProductCard } from "@/components/ProductCard";
 import { PRODUCTS } from "@/data/products";
@@ -35,10 +35,10 @@ export default function HomeScreen() {
     </View>
     <View style={styles.sectionHead}><Text style={styles.sectionTitle}>Explore GALA</Text><Text style={styles.seeAll}>6 services</Text></View>
     <View style={styles.serviceGrid}>
-      {services.map((item) => <Link key={item.key} href={item.href} asChild><View style={styles.serviceCard}>
+      {services.map((item) => <Link key={item.key} href={item.href} asChild><Pressable style={styles.serviceCard}>
         <View style={[styles.serviceIcon,{backgroundColor:item.color}]}><Ionicons name={item.icon} size={24} color={COLORS.primary}/></View>
         <Text style={styles.serviceName}>{t(item.key)}</Text>
-      </View></Link>)}
+      </Pressable></Link>)}
     </View>
     <View style={styles.sectionHead}><Text style={styles.sectionTitle}>{t("popular")}</Text><Text style={styles.seeAll}>DEMO</Text></View>
     <View style={styles.products}>{filtered.map((product)=><View key={product.id} style={styles.product}><ProductCard product={product}/></View>)}</View>
